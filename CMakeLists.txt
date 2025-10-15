@@ -3,6 +3,8 @@ project(Json5CPP)
 
 include(FetchContent)
 
+set(JSONCPP_WITH_TESTS OFF)
+
 FetchContent_Declare(
     jsoncpp_git
     GIT_REPOSITORY https://github.com/open-source-parsers/jsoncpp.git
@@ -17,4 +19,4 @@ target_include_directories(json5 INTERFACE json5cpp)
 
 target_compile_features(json5 INTERFACE cxx_std_11)
 
-target_link_libraries(json5 INTERFACE jsoncpp_lib)
+target_link_libraries(json5 INTERFACE jsoncpp_static)
